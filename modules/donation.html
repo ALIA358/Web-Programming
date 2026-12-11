@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Donations - CareNest</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23052e2b'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='%23ffffff'>♥</text></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <style>
+    .donation-hero-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 2rem 2.25rem;
+      background:
+        linear-gradient(95deg, rgba(13, 43, 36, 0.90) 0%, rgba(22, 58, 50, 0.76) 55%, rgba(22, 58, 50, 0.58) 100%),
+        url("https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1400&q=80") center / cover no-repeat;
+    }
+  </style>
+</head>
+<body class="app-shell">
+  <!-- Shared Slide-Out Navigation Drawer Mount -->
+  <div id="site-drawer-mount"></div>
+
+  <!-- Full-Height Static Sidebar with Toggle Button at Top -->
+  <aside id="sidebar-slot" class="sidebar-panel" aria-label="Primary Navigation">
+    <div class="sidebar-top-stack">
+      <button
+        id="sidebarToggleBtn"
+        type="button"
+        class="sidebar-toggle-btn"
+        aria-label="Toggle Sidebar"
+        title="Toggle Sidebar"
+      >
+        <i class="bi bi-list fs-5" aria-hidden="true"></i>
+      </button>
+
+      <div class="sidebar-brand-row">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger text-white flex-shrink-0" style="width: 34px; height: 34px;">
+          <i class="bi bi-heart-fill small" aria-hidden="true"></i>
+        </span>
+        <div class="sidebar-brand-text text-truncate">
+          <div class="fw-bold font-serif fs-5 text-white lh-1">CareNest</div>
+          <small class="text-white-50">Children's Home</small>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="../index.html" class="sidebar-link">
+        <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="child-welfare.html" class="sidebar-link">
+        <i class="bi bi-person-plus-fill" aria-hidden="true"></i>
+        <span>Child Welfare</span>
+      </a>
+      <a href="inventory.html" class="sidebar-link">
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+        <span>Inventory</span>
+      </a>
+      <a href="donation.html" class="sidebar-link is-active" aria-current="page">
+        <i class="bi bi-heart-fill" aria-hidden="true"></i>
+        <span>Donations</span>
+      </a>
+      <a href="staff.html" class="sidebar-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Staff &amp; Admin</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="main-workspace">
+    <header class="site-header">
+      <a href="../index.html" class="site-brand">
+        <i class="bi bi-house-heart-fill text-danger" aria-hidden="true"></i>
+        <span>HopeShelter Care - Management System</span>
+      </a>
+
+      <span class="d-inline-flex align-items-center gap-2 fw-bold text-white" style="font-size: 0.95rem;">
+        <i class="bi bi-heart-fill text-danger" aria-hidden="true"></i>
+        <span>Donations</span>
+      </span>
+
+      <div class="header-account-actions">
+        <button
+          id="moduleProfileBtn"
+          type="button"
+          class="btn-header-ghost d-inline-flex align-items-center gap-2"
+          data-bs-toggle="modal"
+          data-bs-target="#userProfileModal"
+          title="View &amp; Edit Profile"
+          aria-label="Open Profile"
+        >
+          <img
+            id="headerProfileAvatar"
+            src=""
+            alt=""
+            class="rounded-circle d-none"
+            style="width: 22px; height: 22px; object-fit: cover;"
+          />
+          <i id="headerProfileFallbackIcon" class="bi bi-person-circle fs-6" aria-hidden="true"></i>
+          <span id="headerProfileName">Profile</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container-fluid p-4 animate-fade-up flex-grow-1 module-stack">
+      <!-- Hero Banner Matching Child Welfare & Inventory -->
+      <section class="donation-hero-banner shadow-sm">
+        <h1 class="h2 fw-bold text-white mb-1">Donation Management</h1>
+        <p class="text-white-50 mb-0">Add and manage contributions received by the shelter.</p>
+      </section>
+
+      <!-- Stats Grid -->
+      <section class="grid-2-col">
+        <article class="surface-card d-flex align-items-center justify-content-between gap-3">
+          <div>
+            <span class="text-muted small fw-bold">TOTAL DONATIONS</span>
+            <h2 id="totalRecords" class="h3 fw-bold text-dark mb-0 mt-1">0</h2>
+          </div>
+          <div class="p-3 rounded-circle bg-light text-danger fs-4 flex-shrink-0">
+            <i class="bi bi-heart-fill" aria-hidden="true"></i>
+          </div>
+        </article>
+
+        <article class="surface-card d-flex align-items-center justify-content-between gap-3">
+          <div>
+            <span class="text-muted small fw-bold">TOTAL AMOUNT</span>
+            <h2 id="totalAmount" class="h3 fw-bold text-dark mb-0 mt-1">Rs. 0.00</h2>
+          </div>
+          <div class="p-3 rounded-circle bg-light text-success fs-4 flex-shrink-0">
+            <i class="bi bi-cash-stack" aria-hidden="true"></i>
+          </div>
+        </article>
+      </section>
+
+      <!-- Add New Donation Form Card -->
+      <section class="surface-card">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div class="p-2 rounded-circle bg-light text-success">
+            <i class="bi bi-plus-circle-fill fs-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <span class="module-tag d-block">DONATION DETAILS</span>
+            <h2 class="h5 fw-bold mb-0">Add New Donation</h2>
+          </div>
+        </div>
+
+        <form id="donationForm">
+          <div class="grid-3-col">
+            <div class="field-group">
+              <label for="donor_name" class="field-label">DONOR NAME *</label>
+              <input class="field-input" type="text" id="donor_name" name="donor_name" placeholder="Enter donor name" required />
+            </div>
+
+            <div class="field-group">
+              <label for="contact" class="field-label">CONTACT *</label>
+              <input class="field-input" type="text" id="contact" name="contact" placeholder="Enter contact number" required />
+            </div>
+
+            <div class="field-group">
+              <label for="amount" class="field-label">AMOUNT (RS.) *</label>
+              <input class="field-input" type="number" id="amount" name="amount" min="0.01" step="0.01" placeholder="Enter amount" required />
+            </div>
+          </div>
+
+          <div class="grid-2-col">
+            <div class="field-group">
+              <label for="donation_date" class="field-label">DONATION DATE *</label>
+              <input class="field-input" type="date" id="donation_date" name="donation_date" required />
+            </div>
+
+            <div class="field-group">
+              <label for="donation_type" class="field-label">DONATION TYPE *</label>
+              <select class="field-select" id="donation_type" name="donation_type" required>
+                <option value="">Select donation type</option>
+                <option value="Cash">Cash</option>
+                <option value="Bank">Bank</option>
+                <option value="Goods">Goods</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="details" class="field-label">DETAILS</label>
+            <textarea class="field-input" id="details" name="details" rows="3" placeholder="Optional donation details"></textarea>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 pt-1">
+            <button type="submit" class="btn-primary-brand" id="saveButton">Save Donation</button>
+            <button type="reset" class="btn btn-light border px-3">Clear Form</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Donation Records Card -->
+      <section class="surface-card">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div>
+            <span class="module-tag d-block">DATABASE RECORDS</span>
+            <h2 class="h5 fw-bold mb-0">Donation Records</h2>
+          </div>
+          <input class="field-input" style="max-width: 280px;" type="search" id="searchDonation" placeholder="Search donations..." aria-label="Search donations" />
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr class="text-muted small">
+                <th>ID</th>
+                <th>DONOR</th>
+                <th>CONTACT</th>
+                <th>AMOUNT</th>
+                <th>DATE</th>
+                <th>TYPE</th>
+                <th>DETAILS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="donationRecords">
+              <tr><td colspan="8" class="text-center text-muted py-4">Loading donations...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Edit Donation Pop-Up Modal -->
+      <div
+        class="modal"
+        id="editDonationModal"
+        tabindex="-1"
+        aria-hidden="true"
+        style="background: rgba(15, 23, 42, 0.14); z-index: 1060;"
+      >
+        <div class="modal-dialog modal-dialog-centered modal-lg" style="position: relative; z-index: 1065;">
+          <div class="modal-content border-0 rounded-4 shadow-lg" style="background: #ffffff; opacity: 1;">
+            <div class="modal-header border-bottom pb-3" style="background: #ffffff; border-top-left-radius: 1rem; border-top-right-radius: 1rem;">
+              <h3 id="editDonationModalTitle" class="h5 fw-bold mb-0 text-dark">
+                <i class="bi bi-pencil-square me-2" aria-hidden="true"></i>Update Donation Record
+              </h3>
+              <button id="closeDonationModalBtn" type="button" class="btn-close" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4" style="background: #ffffff; opacity: 1; border-bottom-left-radius: 1rem; border-bottom-right-radius: 1rem;">
+              <form id="editDonationForm" action="#" method="POST">
+                <div class="grid-2-col mb-3">
+                  <div class="field-group">
+                    <label for="modal_donor_name" class="field-label">DONOR NAME *</label>
+                    <input id="modal_donor_name" type="text" name="donor_name" class="field-input" style="background: #ffffff; color: #111827; opacity: 1;" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="modal_contact" class="field-label">CONTACT *</label>
+                    <input id="modal_contact" type="text" name="contact" class="field-input" style="background: #ffffff; color: #111827; opacity: 1;" required />
+                  </div>
+                </div>
+
+                <div class="grid-3-col mb-3">
+                  <div class="field-group">
+                    <label id="modal_amount_label" for="modal_amount" class="field-label">AMOUNT (RS.) *</label>
+                    <input id="modal_amount" type="number" name="amount" min="0.01" step="0.01" class="field-input" style="background: #ffffff; color: #111827; opacity: 1;" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="modal_donation_date" class="field-label">DONATION DATE *</label>
+                    <input id="modal_donation_date" type="date" name="donation_date" class="field-input" style="background: #ffffff; color: #111827; opacity: 1;" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="modal_donation_type" class="field-label">DONATION TYPE *</label>
+                    <select id="modal_donation_type" name="donation_type" class="field-select" style="background: #ffffff; color: #111827; opacity: 1;" required>
+                      <option value="">Select donation type</option>
+                      <option value="Cash">Cash</option>
+                      <option value="Bank">Bank</option>
+                      <option value="Goods">Goods</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group mb-4">
+                  <label for="modal_details" class="field-label">DETAILS</label>
+                  <textarea id="modal_details" name="details" rows="3" class="field-input" style="background: #ffffff; color: #111827; opacity: 1;"></textarea>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                  <button id="cancelDonationModalBtn" type="button" class="btn btn-outline-secondary px-4">Close</button>
+                  <button id="saveDonationChangesBtn" type="submit" class="btn-primary-brand">Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initSiteDrawer } from "../js/components/siteDrawer.js";
+    import { initProfile } from "../js/components/profile.js";
+
+    initSiteDrawer({ activePage: "donations" });
+    initProfile();
+  </script>
+  <script src="../js/donation-ui.js?v=2"></script>
+</body>
+</html>

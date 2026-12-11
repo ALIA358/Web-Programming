@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Help, Queries &amp; Policies - CareNest</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23052e2b'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='%23ffffff'>♥</text></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/help-page.css" />
+</head>
+<body class="app-shell">
+  <!-- Shared Slide-Out Navigation Drawer Mount -->
+  <div id="site-drawer-mount"></div>
+
+  <!-- Full-Height Static Sidebar -->
+  <aside id="sidebar-slot" class="sidebar-panel" aria-label="Primary Navigation">
+    <div class="sidebar-top-stack">
+      <button
+        id="sidebarToggleBtn"
+        type="button"
+        class="sidebar-toggle-btn"
+        aria-label="Toggle Sidebar"
+        title="Toggle Sidebar"
+      >
+        <i class="bi bi-list fs-5" aria-hidden="true"></i>
+      </button>
+
+      <div class="sidebar-brand-row">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger text-white flex-shrink-0" style="width: 34px; height: 34px;">
+          <i class="bi bi-heart-fill small" aria-hidden="true"></i>
+        </span>
+        <div class="sidebar-brand-text text-truncate">
+          <div class="fw-bold font-serif fs-5 text-white lh-1">CareNest</div>
+          <small class="text-white-50">Children's Home</small>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="../index.html" class="sidebar-link">
+        <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="child-welfare.html" class="sidebar-link">
+        <i class="bi bi-person-plus-fill" aria-hidden="true"></i>
+        <span>Child Welfare</span>
+      </a>
+      <a href="inventory.html" class="sidebar-link">
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+        <span>Inventory</span>
+      </a>
+      <a href="donation.html" class="sidebar-link">
+        <i class="bi bi-heart" aria-hidden="true"></i>
+        <span>Donations</span>
+      </a>
+      <a href="staff.html" class="sidebar-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Staff &amp; Admin</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="main-workspace d-flex flex-column min-vh-100">
+    <header class="site-header">
+      <a href="../index.html" class="site-brand">
+        <i class="bi bi-house-heart-fill text-danger" aria-hidden="true"></i>
+        <span>HopeShelter Care - Management System</span>
+      </a>
+
+      <span class="d-inline-flex align-items-center gap-2 fw-bold text-white" style="font-size: 0.95rem;">
+        <i class="bi bi-question-circle-fill text-warning" aria-hidden="true"></i>
+        <span>Help, Queries &amp; Policies</span>
+      </span>
+
+      <div class="header-account-actions">
+        <button
+          id="moduleProfileBtn"
+          type="button"
+          class="btn-header-ghost d-inline-flex align-items-center gap-2"
+          data-bs-toggle="modal"
+          data-bs-target="#userProfileModal"
+          title="View &amp; Edit Profile"
+          aria-label="Open Profile"
+        >
+          <img
+            id="headerProfileAvatar"
+            src=""
+            alt=""
+            class="rounded-circle d-none"
+            style="width: 22px; height: 22px; object-fit: cover;"
+          />
+          <i id="headerProfileFallbackIcon" class="bi bi-person-circle fs-6" aria-hidden="true"></i>
+          <span id="headerProfileName">Profile</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container-fluid p-4 animate-fade-up flex-grow-1 module-stack">
+      <!-- Hero Banner -->
+      <section class="help-hero-banner mb-4 shadow-sm text-white">
+        <h1 class="h2 fw-bold mb-1">Help Center, Queries &amp; Policies</h1>
+        <p class="text-white-50 mb-0">
+          Resolve operational queries, review privacy &amp; data guidelines, and read platform terms of use.
+        </p>
+      </section>
+
+      <!-- Section Switcher Pills -->
+      <div class="help-nav-pills mb-4" role="tablist" aria-label="Help Sections">
+        <button type="button" class="help-pill-btn is-active" data-section="queries">
+          <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>Ask &amp; Resolve Queries
+        </button>
+        <button type="button" class="help-pill-btn" data-section="privacy">
+          <i class="bi bi-shield-lock me-1" aria-hidden="true"></i>Privacy Policy
+        </button>
+        <button type="button" class="help-pill-btn" data-section="terms">
+          <i class="bi bi-file-earmark-check me-1" aria-hidden="true"></i>Terms of Use
+        </button>
+        <button type="button" class="help-pill-btn" data-section="faq">
+          <i class="bi bi-journal-text me-1" aria-hidden="true"></i>Quick FAQs
+        </button>
+      </div>
+
+      <!-- SECTION 1: Ask & Resolve Queries -->
+      <div id="sec-queries" class="help-section-panel">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <section class="surface-card h-100">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <div class="p-2 rounded-circle bg-light text-success">
+                  <i class="bi bi-plus-circle-fill fs-5" aria-hidden="true"></i>
+                </div>
+                <h2 class="h5 fw-bold mb-0">Submit a New Query</h2>
+              </div>
+
+              <form id="helpQueryForm">
+                <div class="mb-3 field-group">
+                  <label for="queryModule" class="field-label">MODULE / CATEGORY *</label>
+                  <select id="queryModule" class="field-select" required>
+                    <option value="Child Welfare">Child Welfare</option>
+                    <option value="Inventory">Inventory &amp; Stock</option>
+                    <option value="Donations">Donations &amp; Aid</option>
+                    <option value="Staff & Admin">Staff &amp; Admin</option>
+                    <option value="Privacy & Data">Privacy &amp; Data</option>
+                    <option value="Terms & Usage">Terms &amp; Usage</option>
+                  </select>
+                </div>
+
+                <div class="mb-3 field-group">
+                  <label for="queryPriority" class="field-label">PRIORITY</label>
+                  <select id="queryPriority" class="field-select">
+                    <option value="Normal">Normal</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
+                  </select>
+                </div>
+
+                <div class="mb-3 field-group">
+                  <label for="queryDescription" class="field-label">QUERY DETAILS *</label>
+                  <textarea
+                    id="queryDescription"
+                    rows="4"
+                    class="field-input"
+                    required
+                    placeholder="Describe your question, issue, or policy clarification..."
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary-brand">Log Query</button>
+              </form>
+            </section>
+          </div>
+
+          <div class="col-lg-6">
+            <section class="surface-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 fw-bold mb-0">Logged Queries</h2>
+                <span id="queryCounterBadge" class="badge bg-dark rounded-pill px-3 py-2">0</span>
+              </div>
+
+              <div id="loggedQueriesList" class="d-grid gap-3">
+                <p class="text-muted small mb-0">No queries logged yet. Use the form on the left to add one.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: Privacy Policy -->
+      <div id="sec-privacy" class="help-section-panel d-none">
+        <section class="surface-card">
+          <span class="policy-badge">Privacy Policy</span>
+          <h2 class="h4 fw-bold mb-2">Data Privacy &amp; Protection Notice</h2>
+          <p class="text-muted small mb-4">
+            CareNest is committed to protecting sensitive child welfare, donor, inventory, and staff records with care and confidentiality.
+          </p>
+
+          <div class="d-grid gap-3">
+            <div class="policy-block">
+              <h3 class="h6 fw-bold mb-1">1. Information We Store</h3>
+              <p class="small text-muted mb-0">
+                Records entered across Child Welfare, Inventory, Donations, and Staff &amp; Admin (such as names, contact numbers, shift details, and care notes) are used strictly for shelter administration and operational tracking.
+              </p>
+            </div>
+
+            <div class="policy-block">
+              <h3 class="h6 fw-bold mb-1">2. Local Browser Storage (Prototype Mode)</h3>
+              <p class="small text-muted mb-0">
+                During client-side operation, data is persisted locally in browser <code>localStorage</code>. Clearing browser site data will remove local entries unless backed up or connected to a server database.
+              </p>
+            </div>
+
+            <div class="policy-block">
+              <h3 class="h6 fw-bold mb-1">3. Confidentiality &amp; Access</h3>
+              <p class="small text-muted mb-0">
+                Child profiles and welfare notes should only be accessed by authorized shelter staff and administrators. Avoid sharing exported records or screenshots containing personal details on public channels.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SECTION 3: Terms of Use -->
+      <div id="sec-terms" class="help-section-panel d-none">
+        <section class="surface-card">
+          <span class="policy-badge">Terms of Use</span>
+          <h2 class="h4 fw-bold mb-2">Platform Terms &amp; Acceptable Use</h2>
+          <p class="text-muted small mb-4">
+            By using the CareNest shelter management workspace, users agree to maintain accurate records and follow ethical care standards.
+          </p>
+
+          <div class="d-grid gap-3">
+            <div class="policy-block">
+              <h3 class="h6 fw-bold mb-1">1. Accurate Record Keeping</h3>
+              <p class="small text-muted mb-0">
+                Staff and coordinators are responsible for entering accurate shift schedules, stock quantities, and donation entries, and for verifying updates before saving or deleting records.
+              </p>
+            </div>
+
+            <div class="policy-block">
+              <h3 class="h6 fw-bold mb-1">2. Responsible System Usage</h3>
+              <p class="small text-muted mb-0">
+                Do not enter false, misleading, or unauthorized personal data into any module. Use search, edit, and delete actions responsibly in accordance with shelter procedures.
+              </p>
+            </div>
+
+            <div class="policy-block">
+              <h3 class="h6 fw-bold mb-1">3. Service &amp; Policy Updates</h3>
+              <p class="small text-muted mb-0">
+                Workflows, interface layouts, and policy terms may be updated as CareNest expands features and backend integration. For direct assistance, visit the <a href="contact.html">Contact Us</a> page.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SECTION 4: Quick FAQs -->
+      <div id="sec-faq" class="help-section-panel d-none">
+        <section class="surface-card">
+          <span class="policy-badge">Quick FAQs</span>
+          <h2 class="h4 fw-bold mb-3">Frequently Asked Questions</h2>
+
+          <div class="d-grid gap-3">
+            <div class="policy-block">
+              <h3 class="h6 fw-bold mb-1">How do I edit or delete a staff or donation record?</h3>
+              <p class="small text-muted mb-0">
+                In the records table at the bottom of each module, click <strong>Edit</strong> to load the entry back into the form for updating, or click <strong>Delete</strong> to remove it.
+              </p>
+            </div>
+
+            <div class="policy-block">
+              <h3 class="h6 fw-bold mb-1">Why did a form field seem unresponsive?</h3>
+              <p class="small text-muted mb-0">
+                Make sure no browser extension or script is blocking inputs, and use <strong>Clear Form</strong> or refresh with <code>Ctrl + Shift + R</code> if testing after code updates.
+              </p>
+            </div>
+
+            <div class="policy-block">
+              <h3 class="h6 fw-bold mb-1">Where can I contact the shelter team directly?</h3>
+              <p class="small text-muted mb-0">
+                Open <a href="contact.html">Contact Us</a> from the sidebar or top header to send a direct message or view contact details.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Standardized Footer -->
+    <div id="site-footer-mount"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initSiteDrawer } from "../js/components/siteDrawer.js";
+    import { initProfile } from "../js/components/profile.js";
+    import { renderSiteFooter } from "../js/components/siteFooter.js";
+
+    initSiteDrawer({ activePage: "help" });
+    initProfile();
+    renderSiteFooter("#site-footer-mount");
+
+    /* Section Pill Tabs */
+    const pillButtons = document.querySelectorAll(".help-pill-btn");
+    const panels = {
+      queries: document.getElementById("sec-queries"),
+      privacy: document.getElementById("sec-privacy"),
+      terms: document.getElementById("sec-terms"),
+      faq: document.getElementById("sec-faq")
+    };
+
+    pillButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.section;
+        pillButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+        Object.entries(panels).forEach(([key, el]) => {
+          el?.classList.toggle("d-none", key !== target);
+        });
+      });
+    });
+
+    /* Local Query Resolution List */
+    const QUERY_STORAGE_KEY = "carenest_help_queries";
+    const queryForm = document.getElementById("helpQueryForm");
+    const listEl = document.getElementById("loggedQueriesList");
+    const counterBadge = document.getElementById("queryCounterBadge");
+
+    function escapeText(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadQueries() {
+      try {
+        const raw = localStorage.getItem(QUERY_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveQueries(items) {
+      try {
+        localStorage.setItem(QUERY_STORAGE_KEY, JSON.stringify(items));
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    let queries = loadQueries();
+
+    function renderQueries() {
+      if (counterBadge) counterBadge.textContent = String(queries.length);
+      if (!listEl) return;
+
+      if (queries.length === 0) {
+        listEl.innerHTML = `<p class="text-muted small mb-0">No queries logged yet. Use the form on the left to add one.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = queries
+        .map((q) => {
+          const isResolved = q.status === "Resolved";
+          return `
+            <div class="query-item-card" data-id="${escapeText(q.id)}">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge bg-light text-dark border">${escapeText(q.module)}</span>
+                  <span class="badge ${isResolved ? "bg-success-subtle text-success" : "bg-warning-subtle text-warning-emphasis"}">${escapeText(q.status)}</span>
+                </div>
+                <small class="text-muted">${escapeText(q.priority)} · ${escapeText(q.date)}</small>
+              </div>
+              <p class="small text-dark mb-2 ${isResolved ? "text-decoration-line-through text-muted" : ""}">${escapeText(q.text)}</p>
+              <div class="d-flex gap-3 small">
+                <button type="button" class="btn btn-link p-0 text-success text-decoration-none fw-semibold toggle-resolve-btn">
+                  ${isResolved ? "Reopen" : "Mark Resolved"}
+                </button>
+                <button type="button" class="btn btn-link p-0 text-danger text-decoration-none fw-semibold delete-query-btn">
+                  Delete
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    queryForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const moduleName = document.getElementById("queryModule")?.value || "General";
+      const priority = document.getElementById("queryPriority")?.value || "Normal";
+      const text = document.getElementById("queryDescription")?.value.trim() || "";
+      if (!text) return;
+
+      queries.unshift({
+        id: String(Date.now()),
+        module: moduleName,
+        priority,
+        text,
+        status: "Open",
+        date: new Date().toISOString().split("T")[0]
+      });
+
+      saveQueries(queries);
+      renderQueries();
+      queryForm.reset();
+    });
+
+    listEl?.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      const card = e.target.closest(".query-item-card");
+      if (!btn || !card) return;
+      const id = card.dataset.id;
+
+      if (btn.classList.contains("toggle-resolve-btn")) {
+        queries = queries.map((item) =>
+          item.id === id
+            ? { ...item, status: item.status === "Resolved" ? "Open" : "Resolved" }
+            : item
+        );
+        saveQueries(queries);
+        renderQueries();
+      } else if (btn.classList.contains("delete-query-btn")) {
+        queries = queries.filter((item) => item.id !== id);
+        saveQueries(queries);
+        renderQueries();
+      }
+    });
+
+    renderQueries();
+  </script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory - CareNest</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23052e2b'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='%23ffffff'>♥</text></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/theme.css" />
+</head>
+<body class="app-shell">
+  <!-- Shared Slide-Out Navigation Drawer Mount -->
+  <div id="site-drawer-mount"></div>
+
+  <!-- Full-Height Static Sidebar with Toggle Button at Top -->
+  <aside id="sidebar-slot" class="sidebar-panel" aria-label="Primary Navigation">
+    <div class="sidebar-top-stack">
+      <button
+        id="sidebarToggleBtn"
+        type="button"
+        class="sidebar-toggle-btn"
+        aria-label="Toggle Sidebar"
+        title="Toggle Sidebar"
+      >
+        <i class="bi bi-list fs-5" aria-hidden="true"></i>
+      </button>
+
+      <div class="sidebar-brand-row">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger text-white flex-shrink-0" style="width: 34px; height: 34px;">
+          <i class="bi bi-heart-fill small" aria-hidden="true"></i>
+        </span>
+        <div class="sidebar-brand-text text-truncate">
+          <div class="fw-bold font-serif fs-5 text-white lh-1">CareNest</div>
+          <small class="text-white-50">Children's Home</small>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="../index.html" class="sidebar-link">
+        <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="child-welfare.html" class="sidebar-link">
+        <i class="bi bi-person-plus-fill" aria-hidden="true"></i>
+        <span>Child Welfare</span>
+      </a>
+      <a href="inventory.html" class="sidebar-link is-active" aria-current="page">
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+        <span>Inventory</span>
+      </a>
+      <a href="donation.html" class="sidebar-link">
+        <i class="bi bi-heart" aria-hidden="true"></i>
+        <span>Donations</span>
+      </a>
+      <a href="staff.html" class="sidebar-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Staff &amp; Admin</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="main-workspace">
+    <header class="site-header">
+      <a href="../index.html" class="site-brand">
+        <i class="bi bi-house-heart-fill text-danger" aria-hidden="true"></i>
+        <span>HopeShelter Care - Management System</span>
+      </a>
+
+      <span class="d-inline-flex align-items-center gap-2 fw-bold text-white" style="font-size: 0.95rem;">
+        <i class="bi bi-box-seam text-warning" aria-hidden="true"></i>
+        <span>Inventory</span>
+      </span>
+
+      <div class="header-account-actions">
+        <button
+          id="moduleProfileBtn"
+          type="button"
+          class="btn-header-ghost d-inline-flex align-items-center gap-2"
+          data-bs-toggle="modal"
+          data-bs-target="#userProfileModal"
+          title="View &amp; Edit Profile"
+          aria-label="Open Profile"
+        >
+          <img
+            id="headerProfileAvatar"
+            src=""
+            alt=""
+            class="rounded-circle d-none"
+            style="width: 22px; height: 22px; object-fit: cover;"
+          />
+          <i id="headerProfileFallbackIcon" class="bi bi-person-circle fs-6" aria-hidden="true"></i>
+          <span id="headerProfileName">Profile</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container-fluid p-4 animate-fade-up flex-grow-1 module-stack">
+      <section class="welfare-hero-banner mb-4">
+        <h1 class="h2 fw-bold text-white mb-1">Shelter Inventory &amp; Stock</h1>
+        <p class="text-white-50 mb-0">Track ration, medicines, clothing, and low-stock threshold alerts.</p>
+      </section>
+
+      <!-- KPI Summary Cards -->
+      <section class="grid-2-col mb-4">
+        <div class="surface-card d-flex align-items-center justify-content-between gap-3">
+          <div>
+            <div class="text-uppercase small fw-bold text-muted mb-2">TOTAL STOCK ITEMS</div>
+            <div class="d-flex align-items-baseline gap-2">
+              <span id="totalStockCount" class="h2 fw-bold text-dark mb-0">0</span>
+              <span id="totalStockUnits" class="text-muted small">(<span id="totalUnitsNumber">0</span> units)</span>
+            </div>
+          </div>
+          <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-light text-success flex-shrink-0" style="width: 56px; height: 56px;">
+            <i class="bi bi-box-seam fs-4" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="surface-card d-flex align-items-center justify-content-between gap-3" style="border-left: 4px solid #dc3545;">
+          <div>
+            <div class="text-uppercase small fw-bold text-muted mb-2">LOW STOCK ALERTS</div>
+            <div class="h2 fw-bold text-danger mb-1">
+              <span id="lowStockCount">0</span> Items
+            </div>
+            <div class="text-muted small">Require immediate reordering</div>
+          </div>
+          <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger-subtle text-danger flex-shrink-0" style="width: 56px; height: 56px;">
+            <i class="bi bi-exclamation-triangle-fill fs-4" aria-hidden="true"></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="surface-card mb-4">
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <div class="p-2 rounded-circle bg-light text-success">
+            <i class="bi bi-plus-circle-fill fs-5" aria-hidden="true"></i>
+          </div>
+          <h2 class="h5 fw-bold mb-0">Add inventory item</h2>
+        </div>
+
+        <form id="inventoryForm" action="#" method="POST">
+          <div class="grid-3-col mb-3">
+            <div class="field-group">
+              <label for="itemName" class="field-label">ITEM NAME *</label>
+              <input id="itemName" type="text" name="item_name" class="field-input" required placeholder="e.g. Rice, Panadol, Blankets" />
+            </div>
+
+            <div class="field-group">
+              <label for="itemCategory" class="field-label">CATEGORY *</label>
+              <select id="itemCategory" name="category" class="field-select" required>
+                <option value="Food & Ration">Food &amp; Ration</option>
+                <option value="Medical & Medicine">Medical &amp; Medicine</option>
+                <option value="Clothing">Clothing</option>
+                <option value="School Supplies">School Supplies</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="itemQuantity" class="field-label">QUANTITY *</label>
+              <input id="itemQuantity" type="number" step="any" min="0" name="quantity" class="field-input" required placeholder="0" />
+            </div>
+          </div>
+
+          <div class="grid-2-col mb-4">
+            <div class="field-group">
+              <label for="itemUnit" class="field-label">UNIT *</label>
+              <input id="itemUnit" type="text" name="unit" class="field-input" required placeholder="e.g. kg, boxes, packets" />
+            </div>
+
+            <div class="field-group">
+              <label for="itemMinThreshold" class="field-label">MIN THRESHOLD *</label>
+              <input id="itemMinThreshold" type="number" step="any" min="0" name="min_threshold" class="field-input" required value="10" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary-brand">Save item</button>
+        </form>
+      </section>
+
+      <section class="surface-card">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+          <h2 class="h5 fw-bold mb-0" id="inventoryCountHeading">Inventory items (0)</h2>
+          <input id="searchInventory" type="search" class="field-input" style="max-width: 280px;" placeholder="Search item or category..." aria-label="Search inventory" />
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr class="text-muted small">
+                <th>ITEM NAME</th>
+                <th>CATEGORY</th>
+                <th>QUANTITY</th>
+                <th>UNIT</th>
+                <th>MIN THRESHOLD</th>
+                <th>STATUS</th>
+                <th>LAST UPDATED</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Edit Inventory Item Modal -->
+      <div
+        class="modal"
+        id="editInventoryModal"
+        tabindex="-1"
+        aria-hidden="true"
+        style="background: rgba(15, 23, 42, 0.25); z-index: 1060;"
+      >
+        <div class="modal-dialog modal-dialog-centered modal-lg" style="position: relative; z-index: 1065;">
+          <div class="modal-content bg-white border-0 rounded-4 shadow-lg" style="background-color: #ffffff !important; opacity: 1 !important;">
+            <div class="modal-header border-bottom pb-3 bg-white rounded-top-4">
+              <h3 id="editInventoryModalTitle" class="h5 fw-bold mb-0 text-dark">
+                <i class="bi bi-pencil-square me-2" aria-hidden="true"></i>Update Inventory Item
+              </h3>
+              <button id="closeInventoryModalBtn" type="button" class="btn-close" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 bg-white rounded-bottom-4" style="background-color: #ffffff !important; opacity: 1 !important;">
+              <form id="editInventoryForm" action="#" method="POST">
+                <div class="grid-2-col mb-3">
+                  <div class="field-group">
+                    <label class="field-label">ITEM NAME</label>
+                    <input type="text" name="item_name" class="field-input bg-white text-dark" style="background-color: #ffffff !important; opacity: 1 !important;" required />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label">CATEGORY</label>
+                    <select name="category" class="field-select bg-white text-dark" style="background-color: #ffffff !important; opacity: 1 !important;" required>
+                      <option value="Food & Ration">Food &amp; Ration</option>
+                      <option value="Medical & Medicine">Medical &amp; Medicine</option>
+                      <option value="Clothing">Clothing</option>
+                      <option value="School Supplies">School Supplies</option>
+                      <option value="General">General</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-3-col mb-4">
+                  <div class="field-group">
+                    <label class="field-label">QUANTITY</label>
+                    <input type="number" step="any" min="0" name="quantity" class="field-input bg-white text-dark" style="background-color: #ffffff !important; opacity: 1 !important;" required />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label">UNIT</label>
+                    <input type="text" name="unit" class="field-input bg-white text-dark" style="background-color: #ffffff !important; opacity: 1 !important;" required />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label">MIN THRESHOLD</label>
+                    <input type="number" step="any" min="0" name="min_threshold" class="field-input bg-white text-dark" style="background-color: #ffffff !important; opacity: 1 !important;" required />
+                  </div>
+                </div>
+                <div class="d-flex justify-content-end gap-2">
+                  <button id="cancelInventoryModalBtn" type="button" class="btn btn-outline-secondary px-4">Close</button>
+                  <button id="saveInventoryChangesBtn" type="submit" class="btn-primary-brand">Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initSiteDrawer } from "../js/components/siteDrawer.js";
+    import { initProfile } from "../js/components/profile.js";
+    import { initInventoryUI } from "../js/inventory-ui.js";
+
+    initSiteDrawer({ activePage: "inventory" });
+    initProfile();
+    initInventoryUI();
+  </script>
+</body>
+</html>

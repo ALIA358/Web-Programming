@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Staff &amp; Admin - CareNest</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23052e2b'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='%23ffffff'>♥</text></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <style>
+    .staff-hero-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 2rem 2.25rem;
+      background:
+        linear-gradient(95deg, rgba(13, 43, 36, 0.90) 0%, rgba(22, 58, 50, 0.76) 55%, rgba(22, 58, 50, 0.58) 100%),
+        url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80") center / cover no-repeat;
+    }
+  </style>
+</head>
+<body class="app-shell">
+  <!-- Shared Slide-Out Navigation Drawer Mount -->
+  <div id="site-drawer-mount"></div>
+
+  <!-- Full-Height Static Sidebar with Toggle Button at Top -->
+  <aside id="sidebar-slot" class="sidebar-panel" aria-label="Primary Navigation">
+    <div class="sidebar-top-stack">
+      <button
+        id="sidebarToggleBtn"
+        type="button"
+        class="sidebar-toggle-btn"
+        aria-label="Toggle Sidebar"
+        title="Toggle Sidebar"
+      >
+        <i class="bi bi-list fs-5" aria-hidden="true"></i>
+      </button>
+
+      <div class="sidebar-brand-row">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger text-white flex-shrink-0" style="width: 34px; height: 34px;">
+          <i class="bi bi-heart-fill small" aria-hidden="true"></i>
+        </span>
+        <div class="sidebar-brand-text text-truncate">
+          <div class="fw-bold font-serif fs-5 text-white lh-1">CareNest</div>
+          <small class="text-white-50">Children's Home</small>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="../index.html" class="sidebar-link">
+        <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="child-welfare.html" class="sidebar-link">
+        <i class="bi bi-person-plus-fill" aria-hidden="true"></i>
+        <span>Child Welfare</span>
+      </a>
+      <a href="inventory.html" class="sidebar-link">
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+        <span>Inventory</span>
+      </a>
+      <a href="donation.html" class="sidebar-link">
+        <i class="bi bi-heart" aria-hidden="true"></i>
+        <span>Donations</span>
+      </a>
+      <a href="staff.html" class="sidebar-link is-active" aria-current="page">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Staff &amp; Admin</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="main-workspace">
+    <header class="site-header">
+      <a href="../index.html" class="site-brand">
+        <i class="bi bi-house-heart-fill text-danger" aria-hidden="true"></i>
+        <span>HopeShelter Care - Management System</span>
+      </a>
+
+      <span class="d-inline-flex align-items-center gap-2 fw-bold text-white" style="font-size: 0.95rem;">
+        <i class="bi bi-people-fill text-warning" aria-hidden="true"></i>
+        <span>Staff &amp; Admin</span>
+      </span>
+
+      <div class="header-account-actions">
+        <button
+          id="moduleProfileBtn"
+          type="button"
+          class="btn-header-ghost d-inline-flex align-items-center gap-2"
+          data-bs-toggle="modal"
+          data-bs-target="#userProfileModal"
+          title="View &amp; Edit Profile"
+          aria-label="Open Profile"
+        >
+          <img
+            id="headerProfileAvatar"
+            src=""
+            alt=""
+            class="rounded-circle d-none"
+            style="width: 22px; height: 22px; object-fit: cover;"
+          />
+          <i id="headerProfileFallbackIcon" class="bi bi-person-circle fs-6" aria-hidden="true"></i>
+          <span id="headerProfileName">Profile</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container-fluid p-4 animate-fade-up flex-grow-1 module-stack">
+      <!-- Hero Banner with Background Image -->
+      <section class="staff-hero-banner mb-4 shadow-sm">
+        <h1 class="h2 fw-bold text-white mb-1">Staff &amp; Admin Management</h1>
+        <p class="text-white-50 mb-0">Add and manage shelter staff, shifts, and duty records.</p>
+      </section>
+
+      <!-- Top Summary Cards -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-6">
+          <section class="surface-card h-100 d-flex justify-content-between align-items-center">
+            <div>
+              <div class="text-uppercase small fw-bold text-muted mb-1">Total Staff Members</div>
+              <h2 id="totalStaffCount" class="fw-bold mb-0">0</h2>
+            </div>
+            <div class="rounded-circle bg-light d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+              <i class="bi bi-people-fill text-danger fs-5" aria-hidden="true"></i>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-md-6">
+          <section class="surface-card h-100 d-flex justify-content-between align-items-center">
+            <div>
+              <div class="text-uppercase small fw-bold text-muted mb-1">Active / On-Duty Staff</div>
+              <h2 id="activeStaffCount" class="fw-bold mb-0">0</h2>
+            </div>
+            <div class="rounded-circle bg-light d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+              <i class="bi bi-check-lg text-success fs-4" aria-hidden="true"></i>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Add Staff Form -->
+      <section class="surface-card mb-4">
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <div class="p-2 rounded-circle bg-light text-success">
+            <i class="bi bi-person-plus-fill fs-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <div class="text-uppercase small fw-bold text-muted">Staff Directory</div>
+            <h2 id="formHeading" class="h5 fw-bold mb-0">Add New Staff Member</h2>
+          </div>
+        </div>
+
+        <form id="staffForm">
+          <div class="grid-3-col mb-3">
+            <div class="field-group">
+              <label for="staff_name" class="field-label">FULL NAME *</label>
+              <input
+                type="text"
+                id="staff_name"
+                name="staff_name"
+                class="field-input"
+                placeholder="Enter staff full name"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="staff_role" class="field-label">ROLE / DESIGNATION *</label>
+              <select id="staff_role" name="staff_role" class="field-select" required>
+                <option value="">Select staff role</option>
+                <option value="Senior Caretaker">Senior Caretaker</option>
+                <option value="Shelter Coordinator">Shelter Coordinator</option>
+                <option value="Staff Nurse">Staff Nurse</option>
+                <option value="Teacher / Tutor">Teacher / Tutor</option>
+                <option value="Kitchen & Nutrition">Kitchen &amp; Nutrition</option>
+                <option value="Admin & Accounts">Admin &amp; Accounts</option>
+                <option value="Security & Maintenance">Security &amp; Maintenance</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="staff_contact" class="field-label">CONTACT *</label>
+              <input
+                type="text"
+                id="staff_contact"
+                name="staff_contact"
+                class="field-input"
+                placeholder="Enter phone number"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="grid-3-col mb-3">
+            <div class="field-group">
+              <label for="staff_shift" class="field-label">SHIFT TIMING *</label>
+              <select id="staff_shift" name="staff_shift" class="field-select" required>
+                <option value="">Select shift</option>
+                <option value="Morning Shift">Morning Shift</option>
+                <option value="Evening Shift">Evening Shift</option>
+                <option value="Night Shift">Night Shift</option>
+                <option value="Full-Time">Full-Time</option>
+                <option value="On-Call">On-Call</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="joining_date" class="field-label">JOINING DATE *</label>
+              <input
+                type="date"
+                id="joining_date"
+                name="joining_date"
+                class="field-input"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="staff_status" class="field-label">STATUS *</label>
+              <select id="staff_status" name="staff_status" class="field-select" required>
+                <option value="Active">Active</option>
+                <option value="On Leave">On Leave</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group mb-4">
+            <label for="staff_notes" class="field-label">NOTES / RESPONSIBILITIES</label>
+            <textarea
+              id="staff_notes"
+              name="staff_notes"
+              rows="3"
+              class="field-input"
+              placeholder="Optional duties, certifications, or emergency notes"
+            ></textarea>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button type="submit" id="saveStaffButton" class="btn-primary-brand">
+              Save Staff Member
+            </button>
+            <button type="reset" class="btn btn-secondary px-4">
+              Clear Form
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Staff Records Table -->
+      <section class="surface-card">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+          <div>
+            <div class="text-uppercase small fw-bold text-muted">Database Records</div>
+            <h2 class="h5 fw-bold mb-0">Staff Records</h2>
+          </div>
+          <input
+            id="searchStaff"
+            type="search"
+            class="field-input"
+            style="max-width: 280px;"
+            placeholder="Search staff..."
+            aria-label="Search staff"
+          />
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr class="text-muted small">
+                <th>ID</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Contact</th>
+                <th>Shift</th>
+                <th>Joined</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="staffRecords">
+              <tr>
+                <td colspan="8" class="text-center text-muted py-4">Loading staff records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Edit Staff Pop-Up Modal -->
+      <div
+        class="modal"
+        id="editStaffModal"
+        tabindex="-1"
+        aria-hidden="true"
+        style="background: rgba(15, 23, 42, 0.14); z-index: 1060;"
+      >
+        <div class="modal-dialog modal-dialog-centered modal-lg" style="position: relative; z-index: 1065;">
+          <div class="modal-content border-0 rounded-4 shadow-lg" style="background: #ffffff; opacity: 1;">
+            <div class="modal-header border-bottom pb-3" style="background: #ffffff; border-top-left-radius: 1rem; border-top-right-radius: 1rem;">
+              <h3 id="editStaffModalTitle" class="h5 fw-bold mb-0 text-dark">
+                <i class="bi bi-pencil-square me-2" aria-hidden="true"></i>Update Staff Member
+              </h3>
+              <button id="closeStaffModalBtn" type="button" class="btn-close" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4" style="background: #ffffff; opacity: 1; border-bottom-left-radius: 1rem; border-bottom-right-radius: 1rem;">
+              <form id="editStaffForm" action="#" method="POST">
+                <div class="grid-2-col mb-3">
+                  <div class="field-group">
+                    <label for="modal_staff_name" class="field-label">FULL NAME *</label>
+                    <input id="modal_staff_name" type="text" name="staff_name" class="field-input" style="background: #ffffff; color: #111827; opacity: 1;" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="modal_staff_role" class="field-label">ROLE / DESIGNATION *</label>
+                    <select id="modal_staff_role" name="staff_role" class="field-select" style="background: #ffffff; color: #111827; opacity: 1;" required>
+                      <option value="">Select staff role</option>
+                      <option value="Senior Caretaker">Senior Caretaker</option>
+                      <option value="Shelter Coordinator">Shelter Coordinator</option>
+                      <option value="Staff Nurse">Staff Nurse</option>
+                      <option value="Teacher / Tutor">Teacher / Tutor</option>
+                      <option value="Kitchen & Nutrition">Kitchen &amp; Nutrition</option>
+                      <option value="Admin & Accounts">Admin &amp; Accounts</option>
+                      <option value="Security & Maintenance">Security &amp; Maintenance</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid-3-col mb-3">
+                  <div class="field-group">
+                    <label for="modal_staff_contact" class="field-label">CONTACT *</label>
+                    <input id="modal_staff_contact" type="text" name="staff_contact" class="field-input" style="background: #ffffff; color: #111827; opacity: 1;" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="modal_staff_shift" class="field-label">SHIFT TIMING *</label>
+                    <select id="modal_staff_shift" name="staff_shift" class="field-select" style="background: #ffffff; color: #111827; opacity: 1;" required>
+                      <option value="">Select shift</option>
+                      <option value="Morning Shift">Morning Shift</option>
+                      <option value="Evening Shift">Evening Shift</option>
+                      <option value="Night Shift">Night Shift</option>
+                      <option value="Full-Time">Full-Time</option>
+                      <option value="On-Call">On-Call</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="modal_joining_date" class="field-label">JOINING DATE *</label>
+                    <input id="modal_joining_date" type="date" name="joining_date" class="field-input" style="background: #ffffff; color: #111827; opacity: 1;" required />
+                  </div>
+                </div>
+
+                <div class="field-group mb-3">
+                  <label for="modal_staff_status" class="field-label">STATUS *</label>
+                  <select id="modal_staff_status" name="staff_status" class="field-select" style="background: #ffffff; color: #111827; opacity: 1;" required>
+                    <option value="Active">Active</option>
+                    <option value="On Leave">On Leave</option>
+                    <option value="Inactive">Inactive</option>
+                  </select>
+                </div>
+
+                <div class="field-group mb-4">
+                  <label for="modal_staff_notes" class="field-label">NOTES / RESPONSIBILITIES</label>
+                  <textarea id="modal_staff_notes" name="staff_notes" rows="3" class="field-input" style="background: #ffffff; color: #111827; opacity: 1;"></textarea>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                  <button id="cancelStaffModalBtn" type="button" class="btn btn-outline-secondary px-4">Close</button>
+                  <button id="saveStaffChangesBtn" type="submit" class="btn-primary-brand">Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initSiteDrawer } from "../js/components/siteDrawer.js";
+    import { initProfile } from "../js/components/profile.js";
+
+    initSiteDrawer({ activePage: "staff" });
+    initProfile();
+  </script>
+  <script src="../js/staff-ui.js?v=1"></script>
+</body>
+</html>
